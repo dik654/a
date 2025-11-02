@@ -1,0 +1,208 @@
+syntax = "proto3";
+
+package admin;
+
+import "google/api/annotations.proto";
+import "google/protobuf/timestamp.proto";
+
+option go_package = "new-fm-go-rpc/proto/admin;admin";
+
+// AdminService는 관리자 API를 제공하는 서비스입니다.
+service AdminService {
+  // GetPendingMultisigTransactions는 대기 중인 멀티시그 트랜잭션을 조회합니다.
+  rpc GetPendingMultisigTransactions(GetPendingMultisigTransactionsRequest) returns (GetPendingMultisigTransactionsResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/admin/msig/{msig_uuid}/pending-transactions"
+    };
+  }
+
+  // ApproveMultisigTransaction은 멀티시그 트랜잭션을 승인합니다.
+  rpc ApproveMultisigTransaction(ApproveMultisigTransactionRequest) returns (ApproveMultisigTransactionResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/admin/msig/{msig_uuid}/approve"
+      body: "*"
+    };
+  }
+
+  // RejectMultisigTransaction은 멀티시그 트랜잭션을 거부합니다.
+  rpc RejectMultisigTransaction(RejectMultisigTransactionRequest) returns (RejectMultisigTransactionResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/admin/msig/{msig_uuid}/reject"
+      body: "*"
+    };
+  }
+
+  // GetSystemStatus는 시스템 상태를 조회합니다.
+  rpc GetSystemStatus(GetSystemStatusRequest) returns (GetSystemStatusResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/admin/system/status"
+    };
+  }
+
+  // GetQueueStatus는 큐 상태를 조회합니다.
+  rpc GetQueueStatus(GetQueueStatusRequest) returns (GetQueueStatusResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/admin/queue/status"
+    };
+  }
+
+  // GetTaskStatus는 작업 상태를 조회합니다.
+  rpc GetTaskStatus(GetTaskStatusRequest) returns (GetTaskStatusResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/admin/tasks/{task_uuid}/status"
+    };
+  }
+}
+
+// GetPendingMultisigTransactionsRequest는 대기 중인 멀티시그 트랜잭션 조회 요청입니다.
+message GetPendingMultisigTransactionsRequest {
+  string msig_uuid = 1;
+  int32 limit = 2;
+  int32 offset = 3;
+}
+
+// GetPendingMultisigTransactionsResponse는 대기 중인 멀티시그 트랜잭션 조회 응답입니다.
+message GetPendingMultisigTransactionsResponse {
+  bool success = 1;
+  string message = 2;
+  repeated MultisigTransaction transactions = 3;
+  int32 total_count = 4;
+}
+
+// ApproveMultisigTransactionRequest는 멀티시그 트랜잭션 승인 요청입니다.
+message ApproveMultisigTransactionRequest {
+  string msig_uuid = 1;
+  string transaction_id = 2;
+  string approver_address = 3;
+  string signature = 4;
+}
+
+// ApproveMultisigTransactionResponse는 멀티시그 트랜잭션 승인 응답입니다.
+message ApproveMultisigTransactionResponse {
+  bool success = 1;
+  string message = 2;
+  string transaction_id = 3;
+  string status = 4;
+  int32 approval_count = 5;
+  int32 required_approvals = 6;
+}
+
+// RejectMultisigTransactionRequest는 멀티시그 트랜잭션 거부 요청입니다.
+message RejectMultisigTransactionRequest {
+  string msig_uuid = 1;
+  string transaction_id = 2;
+  string rejector_address = 3;
+  string reason = 4;
+}
+
+// RejectMultisigTransactionResponse는 멀티시그 트랜잭션 거부 응답입니다.
+message RejectMultisigTransactionResponse {
+  bool success = 1;
+  string message = 2;
+  string transaction_id = 3;
+  string status = 4;
+}
+
+// GetSystemStatusRequest는 시스템 상태 조회 요청입니다.
+message GetSystemStatusRequest {
+}
+
+// GetSystemStatusResponse는 시스템 상태 조회 응답입니다.
+message GetSystemStatusResponse {
+  bool success = 1;
+  string message = 2;
+  SystemStatus status = 3;
+}
+
+// GetQueueStatusRequest는 큐 상태 조회 요청입니다.
+message GetQueueStatusRequest {
+}
+
+// GetQueueStatusResponse는 큐 상태 조회 응답입니다.
+message GetQueueStatusResponse {
+  bool success = 1;
+  string message = 2;
+  QueueStatus status = 3;
+}
+
+// GetTaskStatusRequest는 작업 상태 조회 요청입니다.
+message GetTaskStatusRequest {
+  string task_uuid = 1;
+}
+
+// GetTaskStatusResponse는 작업 상태 조회 응답입니다.
+message GetTaskStatusResponse {
+  bool success = 1;
+  string message = 2;
+  TaskStatus status = 3;
+}
+
+// MultisigTransaction은 멀티시그 트랜잭션 정보입니다.
+message MultisigTransaction {
+  string transaction_id = 1;
+  string msig_address = 2;
+  string proposer_address = 3;
+  string to_address = 4;
+  string amount = 5;
+  string method = 6;
+  string params = 7;
+  string tx_hash = 8;
+  uint64 block_number = 9;
+  string status = 10;
+  int32 approval_count = 11;
+  int32 required_approvals = 12;
+  google.protobuf.Timestamp created_at = 13;
+  google.protobuf.Timestamp updated_at = 14;
+}
+
+// SystemStatus는 시스템 상태 정보입니다.
+message SystemStatus {
+  string version = 1;
+  string uptime = 2;
+  bool database_connected = 3;
+  bool kms_connected = 4;
+  bool filecoin_rpc_connected = 5;
+  bool ethereum_rpc_connected = 6;
+  bool codevasp_connected = 7;
+  int32 active_workers = 8;
+  int32 pending_tasks = 9;
+  int32 processing_tasks = 10;
+  int32 completed_tasks = 11;
+  int32 failed_tasks = 12;
+}
+
+// QueueStatus는 큐 상태 정보입니다.
+message QueueStatus {
+  int32 worker_count = 1;
+  int32 active_workers = 2;
+  int32 pending_tasks = 3;
+  int32 processing_tasks = 4;
+  int32 completed_tasks = 5;
+  int32 failed_tasks = 6;
+  string last_fetch_time = 7;
+  string last_process_time = 8;
+}
+
+// TaskStatus는 작업 상태 정보입니다.
+message TaskStatus {
+  string task_uuid = 1;
+  string type = 2;
+  string status = 3;
+  string network = 4;
+  string from_address = 5;
+  string to_address = 6;
+  string amount = 7;
+  string tx_hash = 8;
+  uint64 block_number = 9;
+  int32 retry_count = 10;
+  int32 max_retries = 11;
+  int32 priority = 12;
+  string data = 13;
+  string error_msg = 14;
+  google.protobuf.Timestamp created_at = 15;
+  google.protobuf.Timestamp updated_at = 16;
+  google.protobuf.Timestamp started_at = 17;
+  google.protobuf.Timestamp completed_at = 18;
+}
+
+

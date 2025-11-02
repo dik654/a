@@ -1,0 +1,687 @@
+// protoc -I . -I ./google/api --go_out=./pkg --go-grpc_out=./pkg --grpc-gateway_out=./pkg protos/v1/web_facade.proto
+// HTTP 
+syntax = "proto3";
+
+package protos;
+
+option go_package = "./web_facade";
+
+import "google/api/annotations.proto";
+
+service WebFacadeService {
+    rpc GetTotalCompanyBalanceInfo(GetTotalCompanyBalanceInfoRequest) returns (GetTotalCompanyBalanceInfoResponse) {
+        option (google.api.http) = {
+            post: "/web/admin/get/totalcompanybalanceinfo"
+            body: "*"
+        };
+    }
+
+    rpc GetAdminFullTransactions(GetAdminFullTransactionsRequest) returns (GetAdminFullTransactionsResponse) {
+        option (google.api.http) = {
+            post: "/web/admin/get/fulltransactions"
+            body: "*"
+        };
+    }
+
+    // 실패한 내부 작업 리스트 가져오기
+    rpc GetFailedTasks(GetFailedTasksRequest) returns (GetFailedTasksResponse) {
+        option (google.api.http) = {
+            post: "/web/admin/get/failedtasks"
+            body: "*"
+        };
+    }
+
+    rpc PostAdminRequeueFailedTasks(PostAdminRequeueFailedTasksRequest) returns (PostAdminRequeueFailedTasksResponse) {
+        option (google.api.http) = {
+            post: "/web/admin/post/requeuefailedtasks"
+            body: "*"
+        };
+    }
+
+    rpc PostAdminRequeueAllFailedTasks(PostAdminRequeueAllFailedTasksRequest) returns (PostAdminRequeueAllFailedTasksResponse) {
+        option (google.api.http) = {
+            post: "/web/admin/post/requeueallfailedtasks"
+            body: "*"
+        };
+    }
+
+    // 지원하는 토큰 목록 관리
+    rpc PostAdminCrudSupportedAsset(PostAdminCrudSupportedAssetRequest) returns (PostAdminCrudSupportedAssetResponse) {
+        option (google.api.http) = {
+            post: "/web/admin/supportedasset"
+            body: "*"
+        };
+    }
+
+    rpc CreateTablesForNewCoin(CreateTablesForNewCoinRequest) returns (CreateTablesForNewCoinResponse) {
+        option (google.api.http) = {
+            post: "/web/admin/post/tablesfornewcoin"
+            body: "*"
+        };
+    }
+
+    // 코인별 회사 수수료 정보 받아오기
+    rpc GetAllCompanyFeeInfo(GetAllCompanyFeeInfoRequest) returns (GetAllCompanyFeeInfoResponse) {
+        option (google.api.http) = {
+            post: "/web/admin/get/companyfeeinfo"
+            body: "*"
+        };
+    }
+
+    rpc PostCompanyFee(PostCompanyFeeRequest) returns (PostCompanyFeeResponse) {
+        option (google.api.http) = {
+            post: "/web/admin/post/companyfeeinfo"
+            body: "*"
+        };
+    }
+
+    rpc PostAdminMsigAddress(PostAdminMsigAddressRequest) returns (PostAdminMsigAddressResponse) {
+        option (google.api.http) = {
+            post: "/web/admin/post/msigaddress"
+            body: "*"
+        };
+    }
+     
+    // 승인 리스트 받기
+    rpc GetMSigTransactionQueue(GetMSigTransactionQueueRequest) returns (GetMSigTransactionQueueResponse) {
+        option (google.api.http) = {
+            post: "/web/admin/get/msigtransactionqueue"
+            body: "*"
+        };
+    }
+
+    // 출금 1차 승인
+    rpc PostAdminProposeWithdrawRequest(PostAdminProposeWithdrawRequestRequest) returns (PostAdminProposeWithdrawRequestResponse) {
+        option (google.api.http) = {
+            post: "/web/admin/post/proposewithdrawrequest"
+            body: "*"
+        };
+    }
+
+    // 대출 1차 승인
+    rpc PostAdminProposeBorrowRequest(PostAdminProposeBorrowRequestRequest) returns (PostAdminProposeBorrowRequestResponse) {
+        option (google.api.http) = {
+            post: "/web/admin/post/proposeborrowrequest"
+            body: "*"
+        };
+    }
+    
+    // 출금 1차 거절
+    rpc PostAdminRejectProposeWithdrawRequest(PostAdminRejectProposeWithdrawRequestRequest) returns (PostAdminRejectProposeWithdrawRequestResponse) {
+        option (google.api.http) = {
+            post: "/web/admin/post/rejectproposewithdrawrequest"
+            body: "*"
+        };
+    }
+
+    // 대출 1차 거절
+    rpc PostAdminRejectProposeBorrowRequest(PostAdminRejectProposeBorrowRequestRequest) returns (PostAdminRejectProposeBorrowRequestResponse) {
+        option (google.api.http) = {
+            post: "/web/admin/post/rejectproposeborrowrequest"
+            body: "*"
+        };
+    }
+    
+    // 출금 2차 승인
+    rpc PostAdminApproveWithdrawRequest(PostAdminApproveWithdrawRequestRequest) returns (PostAdminApproveWithdrawRequestResponse) {
+        option (google.api.http) = {
+            post: "/web/admin/post/approvewithdrawrequest"
+            body: "*"
+        };
+    }
+
+    // 대출 2차 승인
+    rpc PostAdminApproveBorrowRequest(PostAdminApproveBorrowRequestRequest) returns (PostAdminApproveBorrowRequestResponse) {
+        option (google.api.http) = {
+            post: "/web/admin/post/approveborrowrequest"
+            body: "*"
+        };
+    }
+
+    // 출금 2차 거절
+    rpc PostAdminRejectApproveWithdrawRequest(PostAdminRejectApproveWithdrawRequestRequest) returns (PostAdminRejectApproveWithdrawRequestResponse) {
+        option (google.api.http) = {
+            post: "/web/admin/post/rejectapprovewithdrawrequest"
+            body: "*"
+        };
+    }
+
+    // 대출 2차 거절
+    rpc PostAdminRejectApproveBorrowRequest(PostAdminRejectApproveBorrowRequestRequest) returns (PostAdminRejectApproveBorrowRequestResponse) {
+        option (google.api.http) = {
+            post: "/web/admin/post/rejectapproveborrowrequest"
+            body: "*"
+        };
+    }
+
+    rpc PostAdminWriteSendNodeIncome(PostAdminWriteSendNodeIncomeRequest) returns (PostAdminWriteSendNodeIncomeResponse) {
+        option (google.api.http) = {
+            post: "/web/admin/post/writesendnodeincome"
+            body: "*"
+        };
+    }
+
+    // // 어드민용 전체 트랜잭션 가져오기
+    // rpc GetAdminUserTransactions(GetAdminUserTransactionsRequest) returns (GetAdminUserTransactionsResponse) {
+    //     option (google.api.http) = {
+    //         post: "/web/admin/get/usertransactions"
+    //         body: "*"
+    //     };
+    // }
+
+    // rpc GetAdminMsigTransactions(GetAdminMsigTransactionsRequest) returns (GetAdminMsigTransactionsResponse) {
+    //     option (google.api.http) = {
+    //         post: "/web/admin/get/msigtransactions"
+    //         body: "*"
+    //     };
+    // }
+
+    rpc GetTotalDepositInfo(GetTotalDepositInfoRequest) returns (GetTotalDepositInfoResponse) {
+        option (google.api.http) = {
+            post: "/web/user/get/totaldepositinfo"
+            body: "*"
+        };
+    }
+
+    // 유저 지갑 등록 메서드
+    rpc PostUserWalletAddress(PostUserWalletAddressRequest) returns (PostUserWalletAddressResponse) {
+        option (google.api.http) = {
+            post: "/web/user/post/walletaddress"
+            body: "*"
+        };
+    }
+    
+    // 유저 정보 받아오기 
+    rpc GetUserDepositInfo(GetUserDepositInfoRequest) returns (GetUserDepositInfoResponse) {
+        option (google.api.http) = {
+            post: "/web/user/get/userdepositinfo"
+            body: "*"
+        };
+    }
+
+    rpc GetUserBorrowInfo(GetUserBorrowInfoRequest) returns (GetUserBorrowInfoResponse) {
+        option (google.api.http) = {
+            post: "/web/user/get/userborrowinfo"
+            body: "*"
+        };
+    }
+    
+    // 유저 출금 요청
+    rpc PostUserWithdrawRequest(PostUserWithdrawRequestRequest) returns (PostUserWithdrawRequestResponse) {
+        option (google.api.http) = {
+            post: "/web/user/post/withdrawrequest"
+            body: "*"
+        };
+    } 
+
+    // 유저 대출 요청
+    rpc PostUserBorrowRequest(PostUserBorrowRequestRequest) returns (PostUserBorrowRequestResponse) {
+        option (google.api.http) = {
+            post: "/web/user/post/borrowrequest"
+            body: "*"
+        };
+    }
+
+    // 유저용 유저 트랜잭션 가져오기
+    rpc GetUserUserTransactions(GetUserUserTransactionsRequest) returns (GetUserUserTransactionsResponse) {
+        option (google.api.http) = {
+            post: "/web/user/get/usertransactions"
+            body: "*"
+        };
+    }
+
+    rpc GetUserDetailTransaction(GetUserDetailTransactionRequest) returns (GetUserDetailTransactionResponse) {
+        option (google.api.http) = {
+            post: "/web/user/get/userdetailtransaction"
+            body: "*"
+        };
+    }
+
+    rpc GetUserPeriodicRecords (GetUserPeriodicRecordsRequest) returns (GetUserPeriodicRecordsResponse) {
+        option (google.api.http) = {
+            post: "/web/user/get/userperiodicrecords"
+            body: "*"
+        };
+    }
+
+    rpc CodeTestRequestGetVaspList(CodeTestRequestGetVaspListRequest) returns (CodeTestRequestGetVaspListResponse) {
+        option (google.api.http) = {
+            post: "/web/test/code/getvasplist"
+            body: "*"
+        };
+    }
+
+    
+}
+
+message GetTotalCompanyBalanceInfoRequest {}
+
+message CompanyBalanceInfo {
+  string network           = 1;
+  string currency          = 2;
+  string totalCompanyFee   = 3;
+  string totalTxFee        = 4;
+  string totalProfit       = 5;
+  string totalWithdrawable = 6;
+  string totalWithdrawn    = 7;
+}
+
+message GetTotalCompanyBalanceInfoResponse {
+  repeated CompanyBalanceInfo items = 1;
+}
+
+message GetAdminFullTransactionsRequest {
+  string network = 1;
+  string currency = 2;
+  string userUuid = 3;
+  repeated string txTypes = 4;
+  string limit = 5;
+  string offset = 6;
+}
+
+message FullTransaction {
+  string txUuid = 1;
+  string userUuid = 2;
+  string createdAt = 3;
+  string transferId = 4;
+  string txType = 5;
+  string status = 6;
+  string from = 7;
+  string to = 8;
+  string requestedAmount = 9;
+  string executedAmount = 10;
+  string borrowBuffer = 11;
+  string companyFee = 12;
+  string txFee = 13;
+  string proposedAt = 14;
+  string proposedTxHash = 15;
+  string proposedTxReason = 16;
+  string confirmedAt = 17;
+  string confirmedTxHash = 18;
+  string confirmedTxReason = 19;
+  string highValueReason = 20;
+  string reason = 21;
+  string tradePrice = 22;
+}
+
+message GetAdminFullTransactionsResponse {
+  repeated FullTransaction transactions = 2;
+}
+
+message CodeTestRequestGetVaspListRequest {}
+message CodeTestRequestGetVaspListResponse {}
+
+message SyncerFailedTask {
+  uint64 id = 1;
+  string createdAt = 2;
+  string txUuid = 3;
+  string txNetwork = 4;
+  string txCurrency = 5;
+  uint32 txType = 6;
+  string txMessage = 7;
+  string txVariablesJson = 8;
+  string reason = 9;
+}
+
+message GetFailedTasksRequest {
+  string limit = 1;
+  string offset = 2;
+}
+
+message GetFailedTasksResponse {
+  repeated SyncerFailedTask tasks = 1;
+}
+
+message PostAdminRequeueFailedTasksRequest {
+  repeated uint64 ids = 1;
+}
+
+message PostAdminRequeueFailedTasksResponse {}
+
+message PostAdminRequeueAllFailedTasksRequest {}
+
+message PostAdminRequeueAllFailedTasksResponse {}
+
+message PostAdminCrudSupportedAssetRequest {
+    string cmdType = 1;
+    string id = 2;
+    string network = 3;
+    string currency = 4;
+    string tokenAddress = 5;
+    string decimals = 6;
+    bool isEnabled = 7;
+}
+
+message SupportedAsset {
+  int64 id = 1;
+  string network = 2;
+  string currency = 3;
+  string tokenAddress = 4;
+  int32 decimals = 5;
+  bool isEnabled = 6;
+}
+
+message PostAdminCrudSupportedAssetResponse {
+    repeated SupportedAsset assets = 1;
+}
+
+message PostTokenAddressInfoRequest {
+    string network = 1;
+    string currency = 2;
+    string tokenAddress = 3;
+}
+message PostTokenAddressInfoResponse {}
+
+message CreateTablesForNewCoinRequest {
+  string network = 1;
+  string currency = 2;
+}
+
+message CreateTablesForNewCoinResponse {}
+
+message PostUserWalletAddressRequest {
+    string userUuid = 1;
+    string network = 2;
+    string currency = 3;
+    string addressType = 4;
+    string address = 5;
+}
+
+message PostUserWalletAddressResponse {
+    string address = 1;
+}
+
+message GetTotalDepositInfoRequest {
+  string network   = 1;
+  string currency  = 2;
+}
+
+message GetTotalDepositInfoResponse {
+  string network                   = 1;
+  string currency                  = 2;
+  string totalBalance        = 3;
+  string lockedDeposit       = 4;
+  string withdrawableBalance = 5;
+}
+
+message GetUserDepositInfoRequest {
+    string userUuid = 1;
+    string network = 2;
+    string currency = 3;
+}
+
+message GetUserDepositInfoResponse {
+    string userUuid = 1;
+    string network = 2;
+    string currency = 3;
+    string userTotalBalance = 4;
+    string userLockedDeposit = 5;
+    string userWithdrawableBalance = 6;
+}
+
+message GetUserBorrowInfoRequest {
+  string userUuid = 1;
+  string network = 2;
+  string currency = 3;
+}
+
+message GetUserBorrowInfoResponse {
+  string userUuid = 1;
+  string network = 2;
+  string currency = 3;
+  string creditLevel = 4;
+  string userTotalBorrow = 5;
+  string userLockedPrincipal = 6;
+  string userRepayablePrincipal = 7;
+  string userRepaidFee = 8;
+  string userRepayableFee = 9;
+}
+
+message MSigTransactionQueue {
+  string userUuid = 1;
+  string txUuid = 2;
+  string transferId = 3;
+  int64 createdAt = 4;
+  string network = 5;
+  string currency = 6;
+  string txType = 7;
+  string oppositeVasp = 8;
+  string txId = 9;
+  string fromAddress = 10;
+  string toAddress = 11;
+  string requestedAmount = 12; 
+  string tradePrice = 13; 
+  string approvalStatus = 14;
+  string highValueWithdrawalReason = 15;
+}
+
+message GetMSigTransactionQueueRequest {
+  string network = 1;
+  string currency = 2;
+  string txType = 3;
+  string limit = 4;
+  string offset = 5;
+}
+
+message GetMSigTransactionQueueResponse {
+  repeated MSigTransactionQueue queue = 1;
+}
+
+message CompanyFeeInfo {
+  uint64 id = 1;
+  string currency = 2;
+  string currentDepositFee = 3;
+  string currentBorrowFee = 4;
+  string currentWithdrawFee = 5;
+  string currentRepayFee = 6;
+  int64 startAt = 7; // UNIX timestamp (seconds)
+  string futureDepositFee = 8;
+  string futureBorrowFee = 9;
+  string futureWithdrawFee = 10;
+  string futureRepayFee = 11;
+}
+
+message GetAllCompanyFeeInfoRequest {}
+
+message GetAllCompanyFeeInfoResponse {
+  repeated CompanyFeeInfo fee = 1;
+}
+
+message PostCompanyFeeRequest {
+  string currency = 1;
+  string currentDepositFee = 2;
+  string currentBorrowFee = 3;
+  string currentWithdrawFee = 4;
+  string currentRepayFee = 5;
+}
+
+message PostCompanyFeeResponse {}
+
+message PostAdminMsigAddressRequest {
+    string network = 1;
+    string chainId = 2;
+    string hotAddress = 3;
+    string coldAddress = 4;
+}
+
+message PostAdminMsigAddressResponse {}
+
+message PostUserWithdrawRequestRequest {
+    string vaspName = 1;
+    string userUuid = 2;
+    string network = 3;
+    string currency = 4;
+    string engLastName = 5;
+    string engFirstName = 6;
+    string korLastName = 7;
+    string korFirstName= 8;
+    string dob = 9;
+    string fromWalletAddress = 10;
+    string toWalletAddress = 11;
+    string amount = 12;
+    string tokenPriceAtTime = 13; 
+    string highValueReason = 14;
+}
+
+message PostUserWithdrawRequestResponse {
+    string result =1;
+    string reasonType = 2;
+    string reasonMsg = 3;
+}
+
+message PostUserBorrowRequestRequest {
+    string userUuid = 1;
+    string network = 2;
+    string currency = 3;
+    string borrowAddress = 4;
+    string amount = 5;
+    string tokenPriceAtTime = 6; 
+    string highValueReason = 7;
+}
+
+message PostUserBorrowRequestResponse {
+    string result = 1;
+    string reasonType = 2;
+    string reasonMsg = 3;
+}
+
+message GetUserUserTransactionsRequest {
+  string network = 1;
+  string currency = 2;
+  string userUuid = 3;
+  string limit = 4;
+  string offset = 5;
+}
+
+message TransactionRecord {
+  string txUuid = 1;
+  string createdAt = 2;
+  string type = 3;
+  string status = 4;
+  string txHash = 5;
+  string amount = 6;
+  string reason = 8;
+}
+
+message GetUserPeriodicRecordsRequest {
+  string userUuid = 1;  
+  string network  = 2;  
+  string currency = 3;  
+}
+
+message GetUserPeriodicRecordsResponse {
+  string createdAt       = 1;
+  string periodicRewards = 2;
+}
+
+message GetUserUserTransactionsResponse {
+  repeated TransactionRecord records = 1;
+}
+
+message GetUserDetailTransactionRequest {
+  string network = 1;
+  string currency = 2;
+  string txUuid = 3;
+  string type = 4; // deposit / withdraw
+}
+
+message GetUserDetailTransactionResponse {
+  string txUuid = 1;
+  string createdAt = 2;
+  string transferId = 3;
+  string from = 4;
+  string to = 5;
+  string requestedAmount = 6;
+  string executedAmount = 7;
+  string companyFee = 8;
+  string txFee = 9;
+
+  // withdraw only
+  string proposedAt = 10;
+  string proposedTxHash = 11;
+  string proposeTxReason = 12;
+
+  string confirmedAt = 13;
+  string confirmedTxHash = 14;
+  string confirmedTxReason = 15;
+  string tradePrice = 16;
+  string highValueReason = 17;
+}
+
+message PostAdminProposeWithdrawRequestRequest {
+    string txUuid = 1;
+    string network = 2;
+    string currency = 3;
+}
+
+message PostAdminProposeWithdrawRequestResponse {}
+
+message PostAdminProposeBorrowRequestRequest {
+    string txUuid = 1;
+    string network = 2;
+    string currency = 3;
+}
+
+message PostAdminProposeBorrowRequestResponse {}
+
+message PostAdminRejectProposeWithdrawRequestRequest {
+    string txUuid = 1;
+    string network = 2;
+    string currency = 3;
+    string rejectReason = 4;
+}
+
+message PostAdminRejectProposeWithdrawRequestResponse {}
+
+message PostAdminRejectProposeBorrowRequestRequest {
+    string txUuid = 1;
+    string network = 2;
+    string currency = 3;
+    string rejectReason = 4;
+}
+
+message PostAdminRejectProposeBorrowRequestResponse {}
+
+message PostAdminApproveWithdrawRequestRequest {
+    string txUuid = 1;
+    string network = 2;
+    string currency = 3;
+}
+
+message PostAdminApproveWithdrawRequestResponse {}
+
+message PostAdminApproveBorrowRequestRequest {
+    string txUuid = 1;
+    string network = 2;
+    string currency = 3;
+}
+
+message PostAdminApproveBorrowRequestResponse {}
+
+message PostAdminRejectApproveWithdrawRequestRequest {
+    string txUuid = 1;
+    string network = 2;
+    string currency = 3;
+    string rejectReason = 4;
+}
+
+message PostAdminRejectApproveWithdrawRequestResponse {}
+
+message PostAdminRejectApproveBorrowRequestRequest {
+    string txUuid = 1;
+    string network = 2;
+    string currency = 3;
+    string rejectReason = 4;
+}
+
+message PostAdminRejectApproveBorrowRequestResponse {}
+
+message PostAdminWriteSendNodeIncomeRequest {
+  string network  = 1;  
+  string currency = 2;
+  string googleFormIndex = 3;
+  string incomeAmount = 4;
+  string txFee       = 5;
+}
+
+message PostAdminWriteSendNodeIncomeResponse {}

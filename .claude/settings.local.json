@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(go build:*)",
+      "Bash(go test:*)",
+      "Bash(find:*)",
+      "Bash(curl:*)",
+      "Bash(cat:*)",
+      "Bash(go clean:*)",
+      "Bash(/tmp/code_vasp_main.go)",
+      "Bash(go vet:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

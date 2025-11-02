@@ -1,0 +1,196 @@
+syntax = "proto3";
+
+package code_vasp;
+
+import "google/api/annotations.proto";
+import "google/protobuf/wrappers.proto";
+
+option go_package = "new-fm-go-rpc/proto/code_vasp;code_vasp";
+
+// CodeVaspService는 CodeVASP Travel Rule 프로토콜 서비스입니다.
+service CodeVaspService {
+  // GET /v1/vasp/health - 헬스체크
+  rpc CodeGetHealthCheck(CodeGetHealthCheckRequest) returns (CodeGetHealthCheckResponse) {
+    option (google.api.http) = {
+      get: "/v1/vasp/health"
+    };
+  }
+
+  // POST /v1/beneficiary/VerifyAddress - 가상자산 주소 검증
+  rpc CodeGetVerifyAddress(CodeGetVerifyAddressRequest) returns (CodeGetVerifyAddressResponse) {
+    option (google.api.http) = {
+      post: "/v1/beneficiary/VerifyAddress"
+      body: "*"
+    };
+  }
+
+  // POST /v1/beneficiary/transfer - 자산 이전 허가 요청
+  rpc CodePostPreliminaryTransfer(CodePostPreliminaryTransferRequest) returns (CodePostPreliminaryTransferResponse) {
+    option (google.api.http) = {
+      post: "/v1/beneficiary/transfer"
+      body: "*"
+    };
+  }
+
+  // POST /v1/beneficiary/transfer/txid - 온체인 전송 알림
+  rpc CodePostOnChainTransfer(CodePostOnChainTransferRequest) returns (CodePostOnChainTransferResponse) {
+    option (google.api.http) = {
+      post: "/v1/beneficiary/transfer/txid"
+      body: "*"
+    };
+  }
+
+  // POST /v1/vasp/transfer/status - 송신 VASP의 이전 상태 조회
+  rpc CodeGetOriginatorTransferStatus(CodeGetOriginatorTransferStatusRequest) returns (CodeGetOriginatorTransferStatusResponse) {
+    option (google.api.http) = {
+      post: "/v1/vasp/transfer/status"
+      body: "*"
+    };
+  }
+
+  // PUT /v1/vasp/transfer/status - 수취인 전송 상태 업데이트
+  rpc CodePutBeneficiaryTransferStatus(CodePutBeneficiaryTransferStatusRequest) returns (CodePutBeneficiaryTransferStatusResponse) {
+    option (google.api.http) = {
+      put: "/v1/vasp/transfer/status"
+      body: "*"
+    };
+  }
+
+  // POST /v1/verification/tx - 트랜잭션 ID 검증
+  rpc CodeGetVerifyTxid(CodeGetVerifyTxidRequest) returns (CodeGetVerifyTxidResponse) {
+    option (google.api.http) = {
+      post: "/v1/verification/tx"
+      body: "*"
+    };
+  }
+
+  // PUT /v1/verification/tx - 송신 VASP의 이전 정보 조회
+  rpc CodeGetOriginatorTransferData(CodeGetOriginatorTransferDataRequest) returns (CodeGetOriginatorTransferDataResponse) {
+    option (google.api.http) = {
+      put: "/v1/verification/tx"
+      body: "*"
+    };
+  }
+}
+
+// CodeGetHealthCheckRequest는 헬스체크 요청입니다.
+message CodeGetHealthCheckRequest {}
+
+// CodeGetHealthCheckResponse는 헬스체크 응답입니다.
+message CodeGetHealthCheckResponse {}
+
+// CodeGetVerifyAddressRequest는 주소 검증 요청입니다.
+message CodeGetVerifyAddressRequest {
+  string currency = 1;
+  string payload = 2;
+}
+
+// CodeGetVerifyAddressResponse는 주소 검증 응답입니다.
+message CodeGetVerifyAddressResponse {
+  string result = 1;
+  google.protobuf.StringValue reasonType = 2;
+  google.protobuf.StringValue reasonMsg = 3;
+  string beneficiaryVaspEntityId = 4;
+}
+
+// CodePostPreliminaryTransferRequest는 자산 이전 허가 요청입니다.
+message CodePostPreliminaryTransferRequest {
+  string transferId = 1;
+  string currency = 2;
+  string amount = 3;
+  string historicalCost = 4;
+  string tradePrice = 5;
+  string tradeCurrency = 6;
+  string isExceedingThreshold = 7;
+  string originatingVasp = 8;
+  string payload = 9;
+  string address = 10;
+  string tag = 11;
+  string network = 12;
+}
+
+// CodePostPreliminaryTransferResponse는 자산 이전 허가 응답입니다.
+message CodePostPreliminaryTransferResponse {
+  string result = 1;
+  google.protobuf.StringValue reasonType = 2;
+  google.protobuf.StringValue reasonMsg = 3;
+  string transferId = 4;
+  google.protobuf.StringValue beneficiaryVasp = 5;
+  string payload = 6;
+}
+
+// CodePostOnChainTransferRequest는 온체인 전송 알림 요청입니다.
+message CodePostOnChainTransferRequest {
+  string transferId = 1;
+  string txid = 2;
+  string vout = 3;
+}
+
+// CodePostOnChainTransferResponse는 온체인 전송 알림 응답입니다.
+message CodePostOnChainTransferResponse {
+  string transferId = 1;
+  string result = 2;
+  google.protobuf.StringValue reasonType = 3;
+}
+
+// CodeGetOriginatorTransferStatusRequest는 송신자 이전 상태 요청입니다.
+message CodeGetOriginatorTransferStatusRequest {
+  string transferId = 1;
+}
+
+// CodeGetOriginatorTransferStatusResponse는 송신자 이전 상태 응답입니다.
+message CodeGetOriginatorTransferStatusResponse {
+  string transferId = 1;
+  string status = 2;
+  google.protobuf.StringValue txid = 3;
+  google.protobuf.UInt32Value vout = 4;
+}
+
+// CodePutBeneficiaryTransferStatusRequest는 수취인 전송 상태 업데이트 요청입니다.
+message CodePutBeneficiaryTransferStatusRequest {
+  string transferId = 1;
+  string status = 2;
+  string reasonType = 3;
+}
+
+// CodePutBeneficiaryTransferStatusResponse는 수취인 전송 상태 업데이트 응답입니다.
+message CodePutBeneficiaryTransferStatusResponse {
+  string transferId = 1;
+  string result = 2;
+  google.protobuf.StringValue reasonType = 3;
+}
+
+// CodeGetVerifyTxidRequest는 트랜잭션 ID 검증 요청입니다.
+message CodeGetVerifyTxidRequest {
+  string txid = 1;
+  uint32 vout = 2;
+}
+
+// CodeGetVerifyTxidResponse는 트랜잭션 ID 검증 응답입니다.
+message CodeGetVerifyTxidResponse {
+  string result = 1;
+}
+
+// CodeGetOriginatorTransferDataRequest는 송신자 이전 정보 요청입니다.
+message CodeGetOriginatorTransferDataRequest {
+  string transferId = 1;
+  string txid = 2;
+  uint32 vout = 3;
+  string payload = 4;
+}
+
+// CodeGetOriginatorTransferDataResponse는 송신자 이전 정보 응답입니다.
+message CodeGetOriginatorTransferDataResponse {
+  string result = 1;
+  google.protobuf.StringValue reasonType = 2;
+  google.protobuf.StringValue reasonMsg = 3;
+  string transferId = 4;
+  google.protobuf.StringValue currency = 5;
+  google.protobuf.StringValue amount = 6;
+  google.protobuf.StringValue historicalCost = 7;
+  google.protobuf.StringValue tradePrice = 8;
+  google.protobuf.StringValue tradeCurrency = 9;
+  google.protobuf.StringValue isExceedingThreshold = 10;
+  google.protobuf.UInt32Value vout = 11;
+  google.protobuf.StringValue payload = 12;
+}

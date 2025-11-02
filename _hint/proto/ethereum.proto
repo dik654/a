@@ -1,0 +1,65 @@
+// protoc -I . -I ./google/api --go_out=./pkg --go-grpc_out=./pkg --grpc-gateway_out=./pkg protos/v1/ethereum.proto
+syntax = "proto3";
+
+package protos;
+
+option go_package = "./ethereum";
+
+import "google/api/annotations.proto";
+
+service EthereumService {
+    rpc PostUserJustSend(PostUserJustSendRequest) returns (PostUserJustSendResponse) {
+        option (google.api.http) = {
+            post: "/ethereum/send"
+            body: "*"
+        };
+    }
+    rpc PostMSigProposeJustSend(PostMSigProposeJustSendRequest) returns (PostMSigProposeJustSendResponse) {
+        option (google.api.http) = {
+            post: "/ethereum/msig/sendeth"
+            body: "*"
+        };
+    }
+    rpc PostMSigProposeSendErc20(PostMSigProposeSendErc20Request) returns (PostMSigProposeSendErc20Response) {
+        option (google.api.http) = {
+            post: "/ethereum/msig/senderc20"
+            body: "*"
+        };
+    }
+    rpc PostMSigApprove(PostMSigApproveRequest) returns (PostMSigApproveResponse) {
+        option (google.api.http) = {
+            post: "/ethereum/msig/approve"
+            body: "*"
+        };
+    }
+    rpc PostMSigCancel(PostMSigCancelRequest) returns (PostMSigCancelResponse) {
+        option (google.api.http) = {
+            post: "/ethereum/msig/cancel"
+            body: "*"
+        };
+    }
+    
+}
+
+message PostUserJustSendRequest {}
+
+message PostUserJustSendResponse {
+    bool success = 1;
+    string txid = 2;
+}
+
+message PostMSigProposeJustSendRequest {}
+
+message PostMSigProposeJustSendResponse {}
+
+message PostMSigProposeSendErc20Request {}
+
+message PostMSigProposeSendErc20Response {}
+
+message PostMSigApproveRequest {}
+
+message PostMSigApproveResponse {}
+
+message PostMSigCancelRequest {}
+
+message PostMSigCancelResponse {}

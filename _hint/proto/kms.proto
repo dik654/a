@@ -1,0 +1,43 @@
+// protoc -I . -I ./google/api --go_out=./pkg --go-grpc_out=./pkg --grpc-gateway_out=./pkg protos/v1/kms.proto
+syntax = "proto3";
+
+package protos;
+
+option go_package = "./kms";
+
+import "google/api/annotations.proto";
+
+service KmsService {
+    rpc PostCreateKey(PostCreateKeyRequest) returns (PostCreateKeyResponse) {
+        option (google.api.http) = {
+            post: "/web/user/send"
+            body: "*"
+        };
+    }
+
+}
+
+message PostCreateKeyRequest {
+    string userUuid = 1;
+    string network = 2;
+    string currency = 3;
+    string walletType = 4;
+}
+
+message PostCreateKeyResponse {
+    string result = 1;
+    string reasonType = 2;
+    string reasonMsg = 3;
+}
+
+message GetUserBalanaceInfoRequest {
+    string fromKeyId = 1;
+    string fromF1Address = 2;
+    string toAddress = 3;
+    string amount = 4;
+}
+
+message GetUserBalanaceInfoResponse {
+    bool success = 1;
+    string txid = 2;
+}

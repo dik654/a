@@ -1,0 +1,307 @@
+// protoc -I . -I ./google/api --go_out=./pkg --go-grpc_out=./pkg --grpc-gateway_out=./pkg protos/v1/filecoin.proto
+syntax = "proto3";
+
+package protos;
+
+option go_package = "./filecoin";
+
+import "google/api/annotations.proto";
+
+service FilecoinService {
+    rpc UserJustSend(LotusSendRequest) returns (LotusSendResponse) {
+        option (google.api.http) = {
+            post: "/filecoin/send"
+            body: "*"
+        };
+    }
+    rpc UserSendToMiddle(UserSendToMiddleRequest) returns (UserSendToMiddleResponse) {
+        option (google.api.http) = {
+            post: "/filecoin/sendtomiddle"
+            body: "*"
+        };
+    }
+    rpc UserDeposit(UserPoolDepositRequest) returns (UserPoolDepositResponse) {
+        option (google.api.http) = {
+            post: "/filecoin/pool/deposit"
+            body: "*"
+        };
+    }
+    rpc UserPoolPayInterest(UserPoolPayInterestRequest) returns (UserPoolPayInterestResponse) {
+        option (google.api.http) = {
+            post: "/filecoin/pool/v0/payinterest"
+            body: "*"
+        };
+    }
+    rpc UserPoolPayBorrowed(UserPoolPayBorrowedRequest) returns (UserPoolPayBorrowedResponse) {
+        option (google.api.http) = {
+            post: "/filecoin/pool/v0/payborrowed"
+            body: "*"
+        };
+    }
+    rpc CentralPoolPayInterest(CentralPoolPayInterestRequest) returns (CentralPoolPayInterestResponse) {
+        option (google.api.http) = {
+            post: "/filecoin/pool/v0/payinterest"
+            body: "*"
+        };
+    }
+    rpc BorrowerPoolPayBorrowed(BorrowerPoolPayBorrowedRequest) returns (BorrowerPoolPayBorrowedResponse) {
+        option (google.api.http) = {
+            post: "/filecoin/pool/v0/payborrowed"
+            body: "*"
+        };
+    }
+    rpc MSigMainApprove(MSigMainApproveRequest) returns (MSigMainApproveResponse) {
+        option (google.api.http) = {
+            post: "/filecoin/msig/approve/main"
+            body: "*"
+        };
+    }
+    rpc MSigMainCancel(MSigMainCancelRequest) returns (MSigMainCancelResponse) {
+        option (google.api.http) = {
+            post: "/filecoin/msig/cancel"
+            body: "*"
+        };
+    }
+    rpc MSigInspect(MSigInspectRequest) returns (MSigInspectResponse) {
+        option (google.api.http) = {
+            post: "/filecoin/msig/inspect"
+            body: "*"
+        };
+    }
+    rpc MSigProposeJustSend(MSigProposeSendRequest) returns (MSigProposeSendResponse) {
+        option (google.api.http) = {
+            post: "/filecoin/msig/propose/just/send"
+            body: "*"
+        };
+    }
+    rpc MSigProposePoolBorrow(MSigProposePoolBorrowRequest) returns (MSigProposePoolBorrowResponse) {
+        option (google.api.http) = {
+            post: "/filecoin/msig/propose/pool/v0/borrow"
+            body: "*"
+        };
+    }
+    rpc MSigProposePoolWithdraw(MSigProposePoolWithdrawRequest) returns (MSigProposePoolWithdrawResponse) {
+    option (google.api.http) = {
+            post: "/filecoin/msig/propose/pool/v0/withdraw"
+            body: "*"
+        };
+    }
+    // rpc MSigProposePoolPayBorrowed(MSigProposePoolPayBorrowedRequest) returns (MSigProposePoolPayBorrowedResponse) {
+    //     option (google.api.http) = {
+    //         post: "/filecoin/msig/propose/pool/v0/payborrowed"
+    //         body: "*"
+    //     };
+    // }
+    // rpc MSigProposeVaultBorrow(MSigProposeVaultBorrowRequest) returns (MSigProposeVaultBorrowResponse) {
+    //     option (google.api.http) = {
+    //         post: "/filecoin/msig/propose/vault/v0/borrow"
+    //         body: "*"
+    //     };
+    // }
+    // rpc MSigProposeVaultPushFund(MSigProposeVaultPushFundRequest) returns (MSigProposeVaultPushFundResponse) {
+    //     option (google.api.http) = {
+    //         post: "/msig/propose/vault/v0/pushfund"
+    //         body: "*"
+    //     };
+    // }
+    // rpc MSigProposeVaultPayInterest(MSigProposeVaultPayInterestRequest) returns (MSigProposeVaultPayInterestResponse) {
+    //     option (google.api.http) = {
+    //         post: "/msig/propose/vault/v0/payinterest"
+    //         body: "*"
+    //     };
+    // }
+}
+
+message LotusSendRequest {
+    string fromKeyId = 1;
+    string fromF1Address = 2;
+    string toAddress = 3;
+    string amount = 4;
+}
+
+message LotusSendResponse {
+    bool success = 1;
+    string cid = 2;
+}
+
+message UserSendToMiddleRequest {
+    uint64 repaymentTxId = 1;
+    string uuid = 2;
+    string fromKeyId = 3;
+    string fromF1Address = 4;
+    string amount = 5;
+}
+
+message UserSendToMiddleResponse {
+    bool success = 1;
+    string cid = 2;
+}
+
+message UserPoolDepositRequest {
+    string liquidId = 1;
+    string uuid = 2;
+    string fromKeyId = 3;
+    string fromF1Address = 4;
+    string amount = 5;
+}
+
+message UserPoolDepositResponse {
+    bool success = 1;
+    string cid = 2;
+}
+
+message UserPoolBalanceOfRequest {
+    string fromF1Address = 1;
+}
+
+message UserPoolBalanceOfResponse {
+    bool success = 1;
+    string balance = 2;
+}
+
+message UserPoolPayInterestRequest {
+    uint64 bpTxRecordId = 1;
+    string amount = 2;
+}
+
+message UserPoolPayInterestResponse {
+    bool success = 1;
+}
+
+message UserPoolPayBorrowedRequest {
+    string uuid = 1;
+    string amount = 2;
+}
+
+message UserPoolPayBorrowedResponse {
+    bool success = 1;
+}
+
+message CentralPoolPayInterestRequest {
+    string amount = 1;
+}
+
+message CentralPoolPayInterestResponse {
+    bool success = 1;
+    string cid = 2;
+}
+
+message BorrowerPoolPayBorrowedRequest {
+    uint64 txType = 1;
+    uint64 repaymentTxId = 2;
+    string uuid = 3;
+    string fromKeyId = 4;
+    string fromF1Address = 5;
+    string amount = 6;
+}
+
+message BorrowerPoolPayBorrowedResponse {
+    bool success = 1;
+    string cid = 2;
+}
+
+message MSigMainApproveRequest {
+    uint64 txId = 1;
+    uint32 approveType = 2;
+}
+
+message MSigMainApproveResponse {
+    bool success = 1;
+    string cid = 2;
+}
+
+message MSigMainCancelRequest {
+    uint64 msigType = 1;
+    string txId = 2;
+}
+
+message MSigMainCancelResponse {
+    bool success = 1;
+    string cid = 2;
+}
+
+message MSigInspectRequest {
+    
+}
+
+message MSigInspectResponse {
+
+}
+
+message MSigProposeSendRequest {
+    string toAddress = 1;
+    string amount = 2;
+}
+
+message MSigProposeSendResponse {
+    bool success = 1;
+    string cid = 2;
+}
+
+message MSigProposePoolWithdrawRequest {
+    string liquidId = 1;
+    string fromF1Address = 3;
+    string toFilAddress = 4;
+    string amount = 5;
+}
+
+message MSigProposePoolWithdrawResponse {
+    bool success = 1;
+    string cid = 2;
+}
+
+message MSigProposePoolBorrowRequest {
+    uint64 borrowId = 1;
+    string toFilAddress = 2;
+    string amount = 3;
+}
+
+message MSigProposePoolBorrowResponse {
+    bool success = 1;
+    string cid = 2;
+}
+
+message MSigProposeVaultBorrowRequest {
+    string amount = 1;
+}
+
+message MSigProposeVaultBorrowResponse {
+    bool success = 1;
+    string cid = 2;
+}
+
+message MSigProposeVaultPushFundRequest {
+    string minerId = 1;
+    string amount = 2;
+}
+
+message MSigProposeVaultPushFundResponse {
+    bool success = 1;
+    string cid = 2;
+}
+
+message MSigProposeVaultPayInterestRequest {
+    string amount = 2;
+}
+
+message MSigProposeVaultPayInterestResponse {
+    bool success = 1;
+    string cid = 2;
+}
+
+message UserPoolGetZfilBalanceRequest {
+    string fromF1Address = 1;
+}
+
+message UserPoolGetZfilBalanceResponse {
+    bool success = 1;
+    string balance = 2;
+}
+
+message UserSignUpRequest {
+    string uuid = 1;
+}
+
+message UserSignUpResponse {
+    bool success = 1;
+}

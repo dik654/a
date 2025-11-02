@@ -1,0 +1,189 @@
+syntax = "proto3";
+
+package filecoin;
+
+import "google/api/annotations.proto";
+import "google/protobuf/timestamp.proto";
+
+option go_package = "new-fm-go-rpc/proto/filecoin;filecoin";
+
+// FilecoinService는 Filecoin 블록체인 API를 제공하는 서비스입니다.
+service FilecoinService {
+  // SendMessage는 메시지를 전송합니다.
+  rpc SendMessage(SendMessageRequest) returns (SendMessageResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/filecoin/send-message"
+      body: "*"
+    };
+  }
+
+  // WaitForMessage는 메시지가 체인에 포함될 때까지 대기합니다.
+  rpc WaitForMessage(WaitForMessageRequest) returns (WaitForMessageResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/filecoin/wait-message"
+      body: "*"
+    };
+  }
+
+  // GetChainHead는 현재 체인 헤드를 조회합니다.
+  rpc GetChainHead(GetChainHeadRequest) returns (GetChainHeadResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/filecoin/chain-head"
+    };
+  }
+
+  // GetMessage는 메시지를 조회합니다.
+  rpc GetMessage(GetMessageRequest) returns (GetMessageResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/filecoin/message/{cid}"
+    };
+  }
+
+  // GetReceipt는 메시지 영수증을 조회합니다.
+  rpc GetReceipt(GetReceiptRequest) returns (GetReceiptResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/filecoin/receipt/{cid}"
+    };
+  }
+
+  // GetBalance는 주소의 잔액을 조회합니다.
+  rpc GetBalance(GetBalanceRequest) returns (GetBalanceResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/filecoin/balance/{address}"
+    };
+  }
+
+  // GetNonce는 주소의 nonce를 조회합니다.
+  rpc GetNonce(GetNonceRequest) returns (GetNonceResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/filecoin/nonce/{address}"
+    };
+  }
+}
+
+// SendMessageRequest는 메시지 전송 요청입니다.
+message SendMessageRequest {
+  string to = 1;
+  string from = 2;
+  string value = 3;
+  uint64 method = 4;
+  string params = 5;
+  int64 gas_limit = 6;
+  string gas_price = 7;
+  uint64 nonce = 8;
+}
+
+// SendMessageResponse는 메시지 전송 응답입니다.
+message SendMessageResponse {
+  bool success = 1;
+  string message = 2;
+  string cid = 3;
+  SignedMessage signed_message = 4;
+}
+
+// WaitForMessageRequest는 메시지 대기 요청입니다.
+message WaitForMessageRequest {
+  string cid = 1;
+  uint64 confidence = 2;
+}
+
+// WaitForMessageResponse는 메시지 대기 응답입니다.
+message WaitForMessageResponse {
+  bool success = 1;
+  string message = 2;
+  MessageReceipt receipt = 3;
+}
+
+// GetChainHeadRequest는 체인 헤드 조회 요청입니다.
+message GetChainHeadRequest {
+}
+
+// GetChainHeadResponse는 체인 헤드 조회 응답입니다.
+message GetChainHeadResponse {
+  bool success = 1;
+  string message = 2;
+  ChainHead chain_head = 3;
+}
+
+// GetMessageRequest는 메시지 조회 요청입니다.
+message GetMessageRequest {
+  string cid = 1;
+}
+
+// GetMessageResponse는 메시지 조회 응답입니다.
+message GetMessageResponse {
+  bool success = 1;
+  string message = 2;
+  Message filecoin_message = 3;
+}
+
+// GetReceiptRequest는 영수증 조회 요청입니다.
+message GetReceiptRequest {
+  string cid = 1;
+}
+
+// GetReceiptResponse는 영수증 조회 응답입니다.
+message GetReceiptResponse {
+  bool success = 1;
+  string message = 2;
+  MessageReceipt receipt = 3;
+}
+
+// GetBalanceRequest는 잔액 조회 요청입니다.
+message GetBalanceRequest {
+  string address = 1;
+}
+
+// GetBalanceResponse는 잔액 조회 응답입니다.
+message GetBalanceResponse {
+  bool success = 1;
+  string message = 2;
+  string address = 3;
+  string balance = 4;
+}
+
+// GetNonceRequest는 nonce 조회 요청입니다.
+message GetNonceRequest {
+  string address = 1;
+}
+
+// GetNonceResponse는 nonce 조회 응답입니다.
+message GetNonceResponse {
+  bool success = 1;
+  string message = 2;
+  string address = 3;
+  uint64 nonce = 4;
+}
+
+// Message는 Filecoin 메시지입니다.
+message Message {
+  string to = 1;
+  string from = 2;
+  string value = 3;
+  uint64 method = 4;
+  string params = 5;
+  int64 gas_limit = 6;
+  string gas_price = 7;
+  uint64 nonce = 8;
+}
+
+// SignedMessage는 서명된 메시지입니다.
+message SignedMessage {
+  Message message = 1;
+  string signature = 2;
+}
+
+// MessageReceipt는 메시지 영수증입니다.
+message MessageReceipt {
+  int64 exit_code = 1;
+  string return_value = 2;
+  int64 gas_used = 3;
+}
+
+// ChainHead는 체인 헤드입니다.
+message ChainHead {
+  uint64 height = 1;
+  repeated string cids = 2;
+}
+
+

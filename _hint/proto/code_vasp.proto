@@ -1,0 +1,180 @@
+// protoc -I . -I ./google/api --go_out=./pkg --go-grpc_out=./pkg --grpc-gateway_out=./pkg --experimental_allow_proto3_optional protos/v1/code_vasp.proto
+syntax = "proto3";
+
+package protos;
+
+option go_package = "./code_vasp";
+
+import "google/api/annotations.proto";
+import "google/protobuf/wrappers.proto";
+
+service CodeVaspService {
+    // POST /v1/beneficiary/VerifyAddress
+    rpc CodeGetVerifyAddress(CodeGetVerifyAddressRequest) returns (CodeGetVerifyAddressResponse) {
+        option (google.api.http) = {
+            post: "/v1/beneficiary/VerifyAddress"
+            body: "*"
+        };
+    }
+
+    // POST /v1/beneficiary/transfer
+    rpc CodePostPreliminaryTransfer(CodePostPreliminaryTransferRequest) returns (CodePostPreliminaryTransferResponse) {
+        option (google.api.http) = {
+            post: "/v1/beneficiary/transfer"
+            body: "*"
+        };
+    }
+
+    // POST /v1/beneficiary/transfer/txid
+    rpc CodePostOnChainTransfer(CodePostOnChainTransferRequest) returns (CodePostOnChainTransferResponse) {
+        option (google.api.http) = {
+            post: "/v1/beneficiary/transfer/txid"
+            body: "*"
+        };
+    }
+
+    // POST /v1/vasp/transfer/status
+    rpc CodeGetOriginatorTransferStatus(CodeGetOriginatorTransferStatusRequest) returns (CodeGetOriginatorTransferStatusResponse) {
+        option (google.api.http) = {
+            post: "/v1/vasp/transfer/status"
+            body: "*"
+        };
+    }
+
+    // PUT /v1/vasp/transfer/status
+    rpc CodePutBeneficiaryTransferStatus(CodePutBeneficiaryTransferStatusRequest) returns (CodePutBeneficiaryTransferStatusResponse) {
+        option (google.api.http) = {
+            put: "/v1/vasp/transfer/status"
+            body: "*"
+        };
+    }
+
+    // POST /v1/verification/tx
+    rpc CodeGetVerifyTxid(CodeGetVerifyTxidRequest) returns (CodeGetVerifyTxidResponse) {
+        option (google.api.http) = {
+            post: "/v1/verification/tx"
+            body: "*"
+        };
+    }
+
+    // PUT /v1/verification/tx
+    rpc CodeGetOriginatorTransferData(CodeGetOriginatorTransferDataRequest) returns (CodeGetOriginatorTransferDataResponse) {
+        option (google.api.http) = {
+            put: "/v1/verification/tx"
+            body: "*"
+        };
+    }
+
+    // GET /v1/vasp/health
+    rpc CodeGetHealthCheck(CodeGetHealthCheckRequest) returns (CodeGetHealthCheckResponse) {
+        option (google.api.http) = {
+            get: "/v1/vasp/health"
+        };
+    }
+}
+
+message CodeGetVerifyAddressRequest {
+    string currency = 1;
+    string payload = 2;
+}
+
+message CodeGetVerifyAddressResponse {
+    string result = 1;
+    google.protobuf.StringValue reasonType = 2;
+    google.protobuf.StringValue reasonMsg = 3;
+    string beneficiaryVaspEntityId = 4;
+}
+
+message CodePostPreliminaryTransferRequest {
+    string transferId = 1;
+    string currency = 2;
+    string amount = 3;
+    string historicalCost = 4;
+    string tradePrice = 5;
+    string tradeCurrency = 6;
+    string isExceedingThreshold = 7;
+    string originatingVasp = 8;
+    string payload = 9;
+    string address = 10;
+    string tag = 11;
+    string network = 12;
+}
+
+message CodePostPreliminaryTransferResponse {
+    string result = 1;
+    google.protobuf.StringValue reasonType = 2;
+    google.protobuf.StringValue reasonMsg = 3;
+    string transferId = 4;
+    google.protobuf.StringValue beneficiaryVasp = 5;
+    string payload = 6;
+}
+
+message CodePostOnChainTransferRequest {
+    string transferId = 1;
+    string txid = 2;
+    uint32 vout = 3;
+}
+
+message CodePostOnChainTransferResponse {
+    string transferId = 1;
+    string result = 2;
+    google.protobuf.StringValue reasonType = 3;
+}
+
+message CodeGetOriginatorTransferStatusRequest {
+    string transferId = 1;
+}
+
+message CodeGetOriginatorTransferStatusResponse {
+    string transferId = 1;
+    string status = 2;
+    google.protobuf.StringValue txid = 3;
+    google.protobuf.UInt32Value vout = 4;
+}
+
+message CodePutBeneficiaryTransferStatusRequest {
+    string transferId = 1;
+    string status = 2;
+    string reasonType = 3;
+}
+
+message CodePutBeneficiaryTransferStatusResponse {
+    string transferId = 1;
+    string result = 2;
+    google.protobuf.StringValue reasonType = 3;
+}
+
+message CodeGetVerifyTxidRequest {
+    string txid = 1;
+    uint32 vout = 2;
+}
+
+message CodeGetVerifyTxidResponse {
+    string result = 1;
+}
+
+message CodeGetOriginatorTransferDataRequest {
+    string transferId = 1;
+    string txid = 2;
+    uint32 vout = 3;
+    string payload = 4;
+}
+
+message CodeGetOriginatorTransferDataResponse {
+    string result = 1;
+    google.protobuf.StringValue reasonType = 2;
+    google.protobuf.StringValue reasonMsg = 3;
+    string transferId = 4;
+    google.protobuf.StringValue currency = 5;
+    google.protobuf.StringValue amount = 6;
+    google.protobuf.StringValue historicalCost = 7;
+    google.protobuf.StringValue tradePrice = 8;
+    google.protobuf.StringValue tradeCurrency = 9;
+    google.protobuf.StringValue isExceedingThreshold = 10;
+    google.protobuf.UInt32Value vout = 11;
+    google.protobuf.StringValue payload = 12;
+}
+
+message CodeGetHealthCheckRequest {}
+
+message CodeGetHealthCheckResponse {}

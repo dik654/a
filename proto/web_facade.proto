@@ -1,0 +1,200 @@
+syntax = "proto3";
+
+package web_facade;
+
+import "google/api/annotations.proto";
+import "google/protobuf/timestamp.proto";
+
+option go_package = "new-fm-go-rpc/proto/web_facade;web_facade";
+
+// WebFacadeService는 사용자 API를 제공하는 서비스입니다.
+service WebFacadeService {
+  // CodePostOnChainTransfer는 온체인 전송을 요청합니다.
+  rpc CodePostOnChainTransfer(CodePostOnChainTransferRequest) returns (CodePostOnChainTransferResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/code/on-chain-transfer"
+      body: "*"
+    };
+  }
+
+  // PostUserWithdrawRequest는 사용자 출금 요청을 처리합니다.
+  rpc PostUserWithdrawRequest(PostUserWithdrawRequestRequest) returns (PostUserWithdrawRequestResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/user/withdraw"
+      body: "*"
+    };
+  }
+
+  // GetUserTransactions는 사용자 트랜잭션 목록을 조회합니다.
+  rpc GetUserTransactions(GetUserTransactionsRequest) returns (GetUserTransactionsResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/user/{user_uuid}/transactions"
+    };
+  }
+
+  // GetUserBalance는 사용자 잔액을 조회합니다.
+  rpc GetUserBalance(GetUserBalanceRequest) returns (GetUserBalanceResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/user/{user_uuid}/balance"
+    };
+  }
+
+  // GetUserDepositWithdrawHistory는 사용자 입출금 내역을 조회합니다.
+  rpc GetUserDepositWithdrawHistory(GetUserDepositWithdrawHistoryRequest) returns (GetUserDepositWithdrawHistoryResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/user/{user_uuid}/deposit-withdraw-history"
+    };
+  }
+
+  // PostUserWalletAddress는 사용자 지갑 주소를 등록합니다.
+  rpc PostUserWalletAddress(PostUserWalletAddressRequest) returns (PostUserWalletAddressResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/user/wallet-address"
+      body: "*"
+    };
+  }
+}
+
+// CodePostOnChainTransferRequest는 온체인 전송 요청입니다.
+message CodePostOnChainTransferRequest {
+  string user_uuid = 1;
+  string from_address = 2;
+  string to_address = 3;
+  string amount = 4;
+  string network = 5;
+  string transaction_id = 6;
+  string tx_hash = 7;
+  uint64 block_number = 8;
+  string status = 9;
+}
+
+// CodePostOnChainTransferResponse는 온체인 전송 응답입니다.
+message CodePostOnChainTransferResponse {
+  bool success = 1;
+  string message = 2;
+  string transaction_id = 3;
+  string status = 4;
+}
+
+// PostUserWithdrawRequestRequest는 사용자 출금 요청입니다.
+message PostUserWithdrawRequestRequest {
+  string user_uuid = 1;
+  string from_address = 2;
+  string to_address = 3;
+  string amount = 4;
+  string network = 5;
+  string memo = 6;
+  string currency = 7;
+  string withdraw_address = 8;
+  string token_price_at_time = 9;
+}
+
+// PostUserWithdrawRequestResponse는 사용자 출금 요청 응답입니다.
+message PostUserWithdrawRequestResponse {
+  bool success = 1;
+  string message = 2;
+  string withdraw_id = 3;
+  string status = 4;
+  string result = 5; // "valid" or "invalid"
+  string reason_type = 6;
+  string reason_msg = 7;
+}
+
+// GetUserTransactionsRequest는 사용자 트랜잭션 조회 요청입니다.
+message GetUserTransactionsRequest {
+  string user_uuid = 1;
+  string network = 2;
+  string status = 3;
+  int32 limit = 4;
+  int32 offset = 5;
+}
+
+// GetUserTransactionsResponse는 사용자 트랜잭션 조회 응답입니다.
+message GetUserTransactionsResponse {
+  bool success = 1;
+  string message = 2;
+  repeated Transaction transactions = 3;
+  int32 total_count = 4;
+}
+
+// GetUserBalanceRequest는 사용자 잔액 조회 요청입니다.
+message GetUserBalanceRequest {
+  string user_uuid = 1;
+  string network = 2;
+}
+
+// GetUserBalanceResponse는 사용자 잔액 조회 응답입니다.
+message GetUserBalanceResponse {
+  bool success = 1;
+  string message = 2;
+  string balance = 3;
+  string network = 4;
+  string address = 5;
+}
+
+// GetUserDepositWithdrawHistoryRequest는 사용자 입출금 내역 조회 요청입니다.
+message GetUserDepositWithdrawHistoryRequest {
+  string user_uuid = 1;
+  string network = 2;
+  string type = 3; // "deposit" or "withdraw"
+  int32 limit = 4;
+  int32 offset = 5;
+}
+
+// GetUserDepositWithdrawHistoryResponse는 사용자 입출금 내역 조회 응답입니다.
+message GetUserDepositWithdrawHistoryResponse {
+  bool success = 1;
+  string message = 2;
+  repeated DepositWithdrawRecord records = 3;
+  int32 total_count = 4;
+}
+
+// Transaction은 트랜잭션 정보입니다.
+message Transaction {
+  string transaction_id = 1;
+  string type = 2;
+  string network = 3;
+  string from_address = 4;
+  string to_address = 5;
+  string amount = 6;
+  string tx_hash = 7;
+  uint64 block_number = 8;
+  string status = 9;
+  google.protobuf.Timestamp created_at = 10;
+  google.protobuf.Timestamp updated_at = 11;
+}
+
+// DepositWithdrawRecord는 입출금 기록입니다.
+message DepositWithdrawRecord {
+  string record_id = 1;
+  string type = 2; // "deposit" or "withdraw"
+  string network = 3;
+  string from_address = 4;
+  string to_address = 5;
+  string amount = 6;
+  string tx_hash = 7;
+  uint64 block_number = 8;
+  int32 confirmation_count = 9;
+  int32 required_confirmations = 10;
+  string status = 11;
+  google.protobuf.Timestamp created_at = 12;
+  google.protobuf.Timestamp updated_at = 13;
+}
+
+// PostUserWalletAddressRequest는 사용자 지갑 주소 등록 요청입니다.
+message PostUserWalletAddressRequest {
+  string user_uuid = 1;
+  string network = 2; // "ETH" or "FIL"
+  string currency = 3; // "ETH" or "FIL"
+}
+
+// PostUserWalletAddressResponse는 사용자 지갑 주소 등록 응답입니다.
+message PostUserWalletAddressResponse {
+  bool success = 1;
+  string message = 2;
+  string kms_key_id = 3;
+  string eth_address = 4;
+  string fil_address = 5;
+}
+
+

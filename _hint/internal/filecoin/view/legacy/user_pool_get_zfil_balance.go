@@ -1,0 +1,83 @@
+package view
+
+// import (
+// 	"bytes"
+// 	"encoding/hex"
+// 	"encoding/json"
+// 	"fmt"
+// 	"math/big"
+// 	"net/http"
+// 	"strings"
+
+// 	"fm-go-rpc/pkg/jsonabi"
+// 	"fm-go-rpc/types"
+
+// 	ethabi "github.com/ethereum/go-ethereum/accounts/abi"
+// )
+
+// func UserPoolBalanceOf(fromF1Address string) (string, error) {
+// 	ethFromAddress, err := FilAddressToEthAddress(fromF1Address)
+// 	if err != nil {
+// 		return "", fmt.Errorf("error for fil address to eth address: %v", err)
+// 	}
+
+// 	contractABI, err := ethabi.JSON(strings.NewReader(string(jsonabi.FilmountainABI)))
+// 	if err != nil {
+// 		return "", fmt.Errorf("error for parsing abi to json: %v", err)
+// 	}
+// 	params, err := contractABI.Pack("balanceOf", ethFromAddress)
+// 	if err != nil {
+// 		return "", fmt.Errorf("error for serialize cbor params: %v", err)
+// 	}
+// 	data := "0x" + hex.EncodeToString(params)
+
+// 	callParams := types.EthCallParams{
+// 		To:   types.POOL_V0_CONTRACT,
+// 		Data: data,
+// 	}
+
+// 	requestData := types.LotusAPIRequest{
+// 		Jsonrpc: "2.0",
+// 		Method:  "eth_call",
+// 		Params:  []interface{}{callParams, "latest"},
+// 		ID:      1,
+// 	}
+
+// 	jsonData, err := json.Marshal(requestData)
+// 	if err != nil {
+// 		return "", fmt.Errorf("JSON serialization error: %v", err)
+// 	}
+
+// 	req, err := http.NewRequest("POST", types.ETH_URL, bytes.NewBuffer(jsonData))
+// 	if err != nil {
+// 		return "", fmt.Errorf("HTTP request creation error: %v", err)
+// 	}
+// 	req.Header.Set("Content-Type", "application/json")
+
+// 	ethClient := &http.Client{}
+// 	resp, err := ethClient.Do(req)
+// 	if err != nil {
+// 		return "", fmt.Errorf("HTTP request error: %v", err)
+// 	}
+// 	defer resp.Body.Close()
+
+// 	var response types.LotusAPIResponse
+// 	if err := json.NewDecoder(resp.Body).Decode(&response); err != nil {
+// 		return "", fmt.Errorf("response decoding error: %v", err)
+// 	}
+// 	if response.Error != nil {
+// 		return "", fmt.Errorf("RPC error: %d - %s", response.Error.Code, response.Error.Message)
+// 	}
+
+// 	var result string
+// 	if err := json.Unmarshal(response.Result, &result); err != nil {
+// 		return "", fmt.Errorf("result decoding error: %v", err)
+// 	}
+
+// 	value := new(big.Int)
+// 	value.SetString(result[2:], 16)
+
+// 	decimalResult := value.String()
+
+// 	return decimalResult, nil
+// }
