@@ -48,3 +48,4 @@ logs/
 dist/
 build/
 .env
+.env
